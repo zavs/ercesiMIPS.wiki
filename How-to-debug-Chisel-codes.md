@@ -1,32 +1,6 @@
 # 1. 如何调试？
-## 1.1 第一步：运行./run-single.sh Top使用C模型检查代码错误
-此命令会将Chisel编译为C文件，然后gcc会将C文件编译为可执行文件并仿真。
-一般要从第一个错误开始调试，因为后面的错误可能是前面的错误引起的。  
-所以要控制台输出中找到第一个错误位置，仔细找到是哪个文件出现的错误，看错误在第几行。  
-注意有的时候所报错误的.scala文件名并不是我们工程中有的文件名，这些文件是Chisel提供的，不用管这些文件错误，我们找到第一个是自己工程中文件名的错误。  
-常见错误是拼写错误，Chisel是区分大小写的，所以信号名经常写错。  
-另一种常见错误是语法错误，请大家对照Tutorial手册中给出的正确语法。 
-在消除所有语法错误之后，你会得到下面的错误信息：
-[info] [0.001] SEED 1494290977687  
-[info] [0.121] EXPECT AT 113   io_test_dm_out got 0 expected 1 FAIL  
-[info] [0.122] EXPECT AT 114   io_test_dm_out got 0 expected 2004 FAIL  
-[info] [0.123] EXPECT AT 115   io_test_dm_out got 0 expected 2004 FAIL  
-test Top Success: 100 tests passed in 121 cycles taking 0.153492 seconds  
-[info] [0.124] RAN 116 CYCLES FAILED FIRST AT CYCLE 113  
-================================================================================  
-Errors: 1: in the following commands  
-ercesiMIPS Top: test error occurred  
-================================================================================   
-这是因为我们在执行完"inst.s"中所有MIPS指令之后，会用expect检查DMM中存储的数据是否正确。  
-当然如果你一次把单周期MIPS的功能写对了，上面的错误就不会出现，否则你就开始第二步。
-## 1.2 运行./run-bak.v.sh Top使用Verilog模型调试功能错误
-这个命令会将Chisel文件转换为Verilog文件，并仿真产生一个Top.vcd文件。  
-Top.vcd在子目录test_run_dir中，test_run_dir中会有一个SingleCycle.LauncherXXX的子目录，如果有多个SingleCycle.Launcher目录则选择日期最近的一个查看。
-使用gtkWave打开Top.vcd，将想观察的信号拖动到右面窗口，你就可以像使用Modelsim调试一样通过波形分析哪个信号的值出现了错误。
 
 
-
-***
 
 # 2. 如何避免Chisel3语法变化导致的警告？
 ## 2.1 声明寄存器
