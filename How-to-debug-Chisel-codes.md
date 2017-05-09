@@ -20,7 +20,7 @@ ercesiMIPS Top: test error occurred
 这是因为我们在执行完"inst.s"中所有MIPS指令之后，会用expect检查DMM中存储的数据是否正确。    
 当然如果你一次把单周期MIPS的功能写对了，上面的错误就不会出现，否则你就开始第二步。
 
-## 1.2 运行./run-bak.v.sh Top使用Verilog模型调试功能错误
+## 1.2 第二步：运行./run-bak.v.sh Top使用Verilog模型调试功能错误
 这个命令会将Chisel文件转换为Verilog文件，并仿真产生一个Top.vcd文件。  
 Top.vcd在子目录test_run_dir中，test_run_dir中会有一个SingleCycle.LauncherXXX的子目录，如果有多个SingleCycle.Launcher目录则选择日期最近的一个查看。  
 使用gtkWave打开Top.vcd，将想观察的信号拖动到右面窗口，你就可以像使用Modelsim调试一样通过波形分析哪个信号的值出现了错误。  
