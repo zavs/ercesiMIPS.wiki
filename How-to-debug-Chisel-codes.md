@@ -75,16 +75,16 @@ Chisel也是类似的思想，所以描述时不用考虑前后关系，Chisel�
 sudo apt-get install openjdk-8-jdk
 另外可以把/etc/apt/sources.list文件修改为以下内容，以便加快更新速度：
 >   
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial universe
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates universe
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security universe
-deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security multiverse
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial universe  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates universe  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial multiverse  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates multiverse  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-backports main restricted universe multiverse  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security main restricted  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security universe  
+deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security multiverse  
 
 
 
