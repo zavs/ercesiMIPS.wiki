@@ -73,7 +73,8 @@ Chisel也是类似的思想，所以描述时不用考虑前后关系，Chisel�
 ## 3.6 自己安装的Linux注意什么
 用java -version检查一下java版本，我们的某些文件需要1.8的支持，如果是1.7版本，请用以下命令更新：  
 sudo apt-get install openjdk-8-jdk
-另外可以把/etc/apt/sources.list文件修改为以下内容，以便加快更新速度：  
+另外可以把/etc/apt/sources.list文件修改为以下内容，以便加快更新速度：
+>   
 deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial main restricted
 deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-updates main restricted
 deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial universe
