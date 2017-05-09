@@ -91,7 +91,7 @@ deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security multiverse
 
 ## 3.7 运行./run-single.sh Top报错“Permission denied”怎么办？
 该脚本可能失去了执行权限，可以运行chmod  +x  ./run-single.sh修复。
-也有可能是项目有些文件所属用户发生了变化，可以运行chown  -R  cs11007  ./ercesiMIPS修复。
+也有可能是项目有些文件所属用户发生了变化，可以运行sudo chown  -R  cs11007  ./ercesiMIPS修复。
 
 
   
