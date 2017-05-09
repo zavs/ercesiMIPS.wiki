@@ -1,5 +1,7 @@
-# 1. 如何调试？
-## 1.1 第一步：运行./run-single.sh Top使用C模型检查代码错误  
+# 1. 如何调试
+
+## 1.1 第一步：运行./run-single.sh Top使用C模型检查代码错误
+
 > 该命令会将Chisel编译为C文件，然后gcc会将C文件编译为可执行文件并仿真。  
 一般要从第一个错误开始调试，因为后面的错误可能是前面的错误引起的。    
 所以要控制台输出中找到第一个错误位置，仔细找到是哪个文件出现的错误，看错误在第几行。    
@@ -18,6 +20,7 @@ test Top Success: 100 tests passed in 121 cycles taking 0.153492 seconds
 Errors: 1: in the following commands  
 ercesiMIPS Top: test error occurred  
 ================================================================================   
+
 这是因为我们在执行完"inst.s"中所有MIPS指令之后，会用expect检查DMM中存储的数据是否正确。    
 当然如果你一次把单周期MIPS的功能写对了，上面的错误就不会出现，否则你就开始第二步。
 
