@@ -93,5 +93,73 @@ deb http://mirrors.tuna.tsinghua.edu.cn/ubuntu/ xenial-security multiverse
 该脚本可能失去了执行权限，可以运行chmod  +x  ./run-single.sh修复。
 也有可能是项目有些文件所属用户发生了变化，可以运行sudo chown  -R  cs11007  ./ercesiMIPS修复。
 
+## 3.8 何时使用:=和=
+在测试文件中使用=，在设计文件中val声明变量时用=，在设计文件中其他位置全部用:=。
+
+## 3.9 错误sink or source unavailable to current module.
+错误信息：Errors: 1: in the following commands  
+ercesiMIPS Top: exception Connection between sink (chisel3.core.UInt@57) and source (chisel3.core.UInt@9e) failed @: Sink or source unavailable to current module.  
+错误定位：在Error上方，会输出一堆信息：
+
+```
+[info] [0.002] Elaborating design...
+chisel3.internal.ChiselException: Connection between sink (chisel3.core.UInt@57) and source (chisel3.core.UInt@9e) failed @: Sink or source unavailable to current module.
+	at chisel3.internal.throwException$.apply(Error.scala:13)
+	at chisel3.core.Data.connect(Data.scala:206)
+	at chisel3.core.Data.$colon$eq(Data.scala:272)
+	at SingleCycle.Top.<init>(Top.scala:39)
+	at SingleCycle.Launcher$$anonfun$2$$anonfun$apply$3.apply(Launcher.scala:26)
+	at SingleCycle.Launcher$$anonfun$2$$anonfun$apply$3.apply(Launcher.scala:26)
+	at chisel3.core.Module$.do_apply(Module.scala:42)
+	at chisel3.Driver$$anonfun$elaborate$1.apply(Driver.scala:92)
+	at chisel3.Driver$$anonfun$elaborate$1.apply(Driver.scala:92)
+	at chisel3.internal.Builder$$anonfun$build$1.apply(Builder.scala:240)
+```
+我们仔细寻找自己的代码在哪里出错，可以看到是Top.scala:39出错。
+对应的代码是：
+
+```
+val cpath	= Module(new CtlPath())  
+val dpath 	= Module(new DatPath())  
+dpath.io.dmem_addr:=dpath.alu9.io.ALUout  
+```
+错误原因：
+这个错误是因为信号使用层次化引用时某个子模块内部的信号，这样的电路是无法实现的。该语句是在访问top子模块dpath的内部信号，所以无法访问。  
+解决方法：将该语句挪到datapath.scala中实现，改为：  
+io.dmem_addr:=alu9.io.ALUout  
+这样对datapath模块来说，就是将alu模块的一个输出信号连接到datapath模块的输出，这样的电路Verilog才能实现。  
+
+## 3.10 Error：Sink is unwriteable by current module.
+错误信息：
+
+```
+ercesiMIPS Top: exception Connection between sink (chisel3.core.UInt@9e) and source (chisel3.core.UInt@5b) failed @: Sink is unwriteable by current module.
+
+```
+错误定位：
+在该Error往上找出错信息：
+
+```
+[info] [0.002] Elaborating design...
+chisel3.internal.ChiselException: Connection between sink (chisel3.core.UInt@9e) and source (chisel3.core.UInt@5b) failed @: Sink is unwriteable by current module.
+	at chisel3.internal.throwException$.apply(Error.scala:13)
+	at chisel3.core.Data.connect(Data.scala:206)
+	at chisel3.core.Data.$colon$eq(Data.scala:272)
+	at SingleCycle.DatPath.<init>(DatPath.scala:43)
+	at SingleCycle.Top$$anonfun$7.apply(Top.scala:36)
+	at SingleCycle.Top$$anonfun$7.apply(Top.scala:36)
+	at chisel3.core.Module$.do_apply(Module.scala:42)
+	at SingleCycle.Top.<init>(Top.scala:36)
+	at SingleCycle.Launcher$$anonfun$2$$anonfun$apply$3.apply(Launcher.scala:26)
+	at SingleCycle.Launcher$$anonfun$2$$anonfun$apply$3.apply(Launcher.scala:26)
+```
+可以看到最先报错的是Datapath.scala：43，对应的代码是：
+
+```
+alu9.io.ALUout := io.dmem_datOut
+```
+错误分析：这句话显然是错误的，因为ALUout是ALU模块的输出信号，在datapath应该是只读，不能写入。  
+错误修改：应当对子模块的输出信号全部只读。
+
 
   
