@@ -1,3 +1,6 @@
+All the following files can be downloade from:
+[https://pan.baidu.com/s/1gfaJEvh](http://note.youdao.com/) passwd: k3pe
+
 1. Copy mips-sde-elf-i686-pc-linux-gnu.tar in your diretory. Unzip the file by:
 ```
 tar xvf  mips-sde-elf-i686-pc-linux-gnu.tar
